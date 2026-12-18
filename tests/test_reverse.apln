@@ -1,0 +1,150 @@
+:Namespace reverse
+    ⍝ Tests for monadic Reverse (⌽), with no axis specified.
+
+    Assert←#.unittest.Assert
+
+    ∇ {r}←test_reverse;Y;E;R;desc
+        r←⍬
+
+        ⍝ ------------------------------------------------------------
+        ⍝ Vector tests
+        ⍝ ------------------------------------------------------------
+
+        desc←'Reverse a vector of positive integers'
+        Y←1 2 3 4 5
+        E←5 4 3 2 1
+        R←⌽Y
+        r,←'TC001' desc Assert E≡R
+
+        desc←'Reverse a vector of negative integers'
+        Y←¯1 ¯2 ¯3 ¯4
+        E←¯4 ¯3 ¯2 ¯1
+        R←⌽Y
+        r,←'TC002' desc Assert E≡R
+
+        desc←'Reverse positive, negative and zero values'
+        Y←10 ¯5 0 20 ¯15
+        E←¯15 20 0 ¯5 10
+        R←⌽Y
+        r,←'TC003' desc Assert E≡R
+
+        desc←'Reverse a vector of decimal numbers'
+        Y←1.5 2.5 3.5 4.5
+        E←4.5 3.5 2.5 1.5
+        R←⌽Y
+        r,←'TC004' desc Assert E≡R
+
+        desc←'Reverse a vector of complex numbers'
+        Y←1J2 3J4 5J6
+        E←5J6 3J4 1J2
+        R←⌽Y
+        r,←'TC005' desc Assert E≡R
+
+        desc←'Reverse a character vector'
+        Y←'HELLO'
+        E←'OLLEH'
+        R←⌽Y
+        r,←'TC006' desc Assert E≡R
+
+        desc←'Reverse a vector containing duplicate elements'
+        Y←1 2 2 3 3 4
+        E←4 3 3 2 2 1
+        R←⌽Y
+        r,←'TC007' desc Assert E≡R
+
+        desc←'Reverse a vector containing identical elements'
+        Y←5 5 5 5
+        E←5 5 5 5
+        R←⌽Y
+        r,←'TC008' desc Assert E≡R
+
+        desc←'Reverse a single-element vector'
+        Y←,100
+        E←,100
+        R←⌽Y
+        r,←'TC009' desc Assert E≡R
+
+        desc←'Reverse an empty numeric vector'
+        Y←⍬
+        E←⍬
+        R←⌽Y
+        r,←'TC010' desc Assert E≡R
+
+        desc←'Reverse an empty character vector'
+        Y←0⍴' '
+        E←0⍴' '
+        R←⌽Y
+        r,←'TC011' desc Assert E≡R
+
+        desc←'Reverse a two-element vector'
+        Y←10 20
+        E←20 10
+        R←⌽Y
+        r,←'TC012' desc Assert E≡R
+
+        ⍝ ------------------------------------------------------------
+        ⍝ Two-dimensional array tests
+        ⍝ ------------------------------------------------------------
+
+        desc←'Reverse each row of a numeric matrix'
+        Y←2 3⍴⍳6
+        E←2 3⍴3 2 1 6 5 4
+        R←⌽Y
+        r,←'TC013' desc Assert E≡R
+
+        desc←'Reverse each row of a character matrix'
+        Y←2 3⍴'ABCDEF'
+        E←2 3⍴'CBAFED'
+        R←⌽Y
+        r,←'TC014' desc Assert E≡R
+
+        desc←'Reverse a matrix containing one row'
+        Y←1 4⍴⍳4
+        E←1 4⍴4 3 2 1
+        R←⌽Y
+        r,←'TC015' desc Assert E≡R
+
+        desc←'Reverse a matrix containing one column'
+        Y←4 1⍴⍳4
+        E←Y
+        R←⌽Y
+        r,←'TC016' desc Assert E≡R
+
+        desc←'Reverse a matrix with zero columns'
+        Y←3 0⍴⍬
+        R←⌽Y
+        r,←'TC017' desc Assert (⍴R)≡3 0
+
+        desc←'Reverse a matrix with zero rows'
+        Y←0 3⍴⍬
+        R←⌽Y
+        r,←'TC018' desc Assert (⍴R)≡0 3
+
+        ⍝ ------------------------------------------------------------
+        ⍝ General properties / invariants
+        ⍝ ------------------------------------------------------------
+
+        desc←'Reverse preserves the shape of a vector'
+        Y←1 2 3 4 5
+        R←⌽Y
+        r,←'TC019' desc Assert (⍴R)≡⍴Y
+
+        desc←'Reverse preserves the shape of a matrix'
+        Y←2 3⍴⍳6
+        R←⌽Y
+        r,←'TC020' desc Assert (⍴R)≡⍴Y
+
+        desc←'Applying Reverse twice restores a vector'
+        Y←1 2 3 4 5
+        r,←'TC021' desc Assert (⌽⌽Y)≡Y
+
+        desc←'Applying Reverse twice restores a matrix'
+        Y←2 3⍴⍳6
+        r,←'TC022' desc Assert (⌽⌽Y)≡Y
+
+        desc←'Reverse does not modify the original variable'
+        Y←1 2 3 4
+        R←⌽Y
+        r,←'TC023' desc Assert Y≡1 2 3 4
+    ∇
+:EndNamespace
